@@ -94,4 +94,11 @@ P -d payprod -f "$SITE/dash/setup.sql" >/dev/null; P -d payprod -f "$SITE/dash/m
 P -d payprod -c "insert into public.fp_payments (reference,amount_ngn) values ('real_1',35000)" >/dev/null
 expect_fail "marker script REFUSES a database that already holds payments" -f "REFUSING" "$CRM/sql/staging/00_staging_marker.sql"
 
+echo "=== F. Permissions audit ==="
+P -d stg -f "$CRM/sql/verify/002_permissions_audit.sql" -At -F '|' > /tmp/audit.out
+if grep -q '|FAIL$' /tmp/audit.out; then bad "permissions audit has FAIL rows"; grep '|FAIL$' /tmp/audit.out; else ok "permissions audit: no FAIL rows ($(grep -c '|PASS$' /tmp/audit.out) PASS)"; fi
+P -d stg -c "grant select on public.crm_audit_log to anon" >/dev/null
+P -d stg -f "$CRM/sql/verify/002_permissions_audit.sql" -At -F '|' | grep -q 'crm_audit_log|anon has any table privilege|false|true|FAIL' && ok "audit catches a deliberately granted anon SELECT (negative test)" || bad "audit missed a bad grant"
+P -d stg -c "revoke all on public.crm_audit_log from anon" >/dev/null
+
 echo; if [ "$FAILS" = 0 ]; then echo "ALL TESTS PASSED"; else echo "$FAILS TEST(S) FAILED"; exit 1; fi

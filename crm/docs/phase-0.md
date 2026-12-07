@@ -15,7 +15,7 @@ Existing files changed: **none**. New (all under `crm/`): README.md, CHANGELOG.m
 | `crm_assert_env()` | Called at the top of every later migration. |
 All have RLS on and no access for `anon`/`authenticated`. No existing table is altered.
 
-## Tests performed (`bash crm/tests/run.sh`, 31 checks, all pass)
+## Tests performed (`bash crm/tests/run.sh`, 33 checks, all pass)
 Run on a throwaway local PostgreSQL 16 with emulated Supabase roles and default grants, after replaying the real `dash/setup.sql` + `migration-b/c/d.sql`:
 - Migration applies, applies twice (idempotent), ledger has one row.
 - Existing `fp_events`, `fp_payments`, `event_registrations` data identical before vs after (hash compared); `fp_dashboard()` output identical.
@@ -23,6 +23,8 @@ Run on a throwaway local PostgreSQL 16 with emulated Supabase roles and default 
 - `anon` and `authenticated` cannot read or write any CRM table or call `crm_assert_env()`; `service_role` can write the audit log.
 - Rollback removes only the CRM objects and leaves existing rows; re-apply works.
 - Guards: the staging marker refuses a database holding more than 50 events or any payment; the migration refuses a database with no marker and leaves no objects behind.
+
+Permissions audit (`002_permissions_audit.sql`): checks RLS, policies, role grants, sequences and function execute rights for every CRM object and the existing browser-facing tables; tested to fail on a deliberately granted anon SELECT.
 
 **Not tested:** a real Supabase project (Auth/PostgREST layer, Edge Functions). Staging step 7 covers the SQL side; Edge Functions arrive in Phase 2.
 

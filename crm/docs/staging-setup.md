@@ -18,7 +18,8 @@ Supabase's free plan allows **2 active projects**. You already use two (the webs
 5. **Rebuild the live registrations table.** Run `crm/sql/staging/01_event_registrations_staging.sql`.
 6. **Apply the foundation.** Run `crm/sql/migrations/001_foundation.sql`. Expect one row for `001_foundation` with `applied_env = staging`.
 7. **Verify.** Run `crm/sql/verify/001_verify.sql`. Every row must say PASS. Send me a screenshot or the text.
-8. **Try the rollback (optional but recommended once).** Run `crm/sql/rollback/001_foundation_down.sql`, then run 001 again.
+8. **Permissions audit.** Run `crm/sql/verify/002_permissions_audit.sql` (read-only). Every row must say PASS or INFO; any FAIL means stop.
+9. **Try the rollback (optional but recommended once).** Run `crm/sql/rollback/001_foundation_down.sql`, then run 001 again.
 
 ## What I will need from you later (not now)
 Staging project URL and its publishable key (safe to share). The `service_role` key and database password stay with you: they go only into Supabase/Render secrets.
