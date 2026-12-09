@@ -6,8 +6,8 @@
   var VIMEO_ID = '';   /* put the VSL's Vimeo number here once it is recorded */
   /* One Paystack payment page per plate. Each page's "redirect after payment" address must be
      https://fineboyproducer.com.ng/free/bundle/?lunch=AMOUNT  (2800, 6900 or 13900).
-     While all three are empty, the lunch step is skipped. */
-  var LUNCH = { '2800': '', '6900': '', '13900': '' };
+     If all three are empty, the lunch step is skipped. */
+  var LUNCH = { '2800': 'https://paystack.shop/pay/btt7pymstk', '6900': 'https://paystack.shop/pay/wrijll21yi', '13900': 'https://paystack.shop/pay/hktmkeg7hh' };
   var EMAILER = 'https://emailer-0w2b.onrender.com/api/public/live';
   /* ==================== */
 
