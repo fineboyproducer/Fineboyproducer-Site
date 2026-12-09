@@ -3,7 +3,7 @@
   'use strict';
 
   /* ===== settings ===== */
-  var VIMEO_ID = '';   /* put the VSL's Vimeo number here once it is recorded */
+  var VIMEO_ID = '1253892361';   /* the VSL on Vimeo */
   /* One Paystack payment page per plate. Each page's "redirect after payment" address must be
      https://fineboyproducer.com.ng/free/bundle/?lunch=AMOUNT  (2800, 6900 or 13900).
      If all three are empty, the lunch step is skipped. */
