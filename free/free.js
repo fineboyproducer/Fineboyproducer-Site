@@ -1,4 +1,4 @@
-/* Free Blueprint funnel: /free/ -> /free/lunch/ -> /free/bundle/ -> /free/download/ */
+/* Free Blueprint funnel: /free/ -> /free/lunch/ -> /free/bundle/ -> /free/apply/ -> /free/download/ */
 (function () {
   'use strict';
 
@@ -32,6 +32,60 @@
 
   function track(name, o) { try { window.fpTrack && window.fpTrack(name, o); } catch (e) {} }
 
+  /* Meta + Google events. Each is wrapped so a blocked tracker can never affect a page or a payment. */
+  function meta(kind, ev, params, opts) { try { if (window.fbq) { opts ? window.fbq(kind, ev, params, opts) : window.fbq(kind, ev, params); } } catch (e) {} }
+  function ga(ev, params) { try { if (window.gtag) { params = params || {}; params.transport_type = 'beacon'; window.gtag('event', ev, params); } } catch (e) {} }
+
+  /* A click that leaves the page: give the Pixel's request a moment to go out first (only if the Pixel really loaded). */
+  function leave(a, e) {
+    var href = a.href;
+    var plain = e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && a.target !== '_blank';
+    if (plain && /^https:\/\//.test(href) && window.fbq && typeof window.fbq.callMethod === 'function') {
+      e.preventDefault();
+      setTimeout(function () { window.location.href = href; }, 250);
+    }
+  }
+  /* Any [data-cta] link: lunch plates, the bundle button, the AGI apply button. */
+  function wireClicks() {
+    [].forEach.call(document.querySelectorAll('[data-cta]'), function (a) {
+      a.addEventListener('click', function (e) {
+        var cta = a.getAttribute('data-cta'), value = +a.getAttribute('data-value') || 0;
+        if (cta === 'agi-apply') {
+          meta('trackCustom', 'AGIApplyClick', { content_name: 'Artist Growth Intensive' });
+          ga('apply_click', { item_name: 'Artist Growth Intensive' });
+          track('apply_click', { label: 'free-agi' });
+          return;                                   /* opens in a new tab, so no delay needed */
+        }
+        var item = cta.indexOf('lunch') === 0 ? { id: 'lunch', name: 'Lunch' } : { id: 'artist-growth-bundle', name: 'Artist Growth Bundle' };
+        if (!value && item.id !== 'lunch') value = 27750;
+        meta('track', 'InitiateCheckout', { content_name: item.name, content_ids: [item.id], content_type: 'product', value: value, currency: 'NGN' });
+        ga('begin_checkout', { currency: 'NGN', value: value, items: [{ item_id: item.id, item_name: item.name, price: value, quantity: 1 }] });
+        leave(a, e);
+      });
+    });
+  }
+
+  /* VSL: start and 25/50/75/95% watched, into the dashboard, Meta and Google. */
+  function watchVideo(frame) {
+    var s = document.createElement('script');
+    s.src = 'https://player.vimeo.com/api/player.js';
+    s.onload = function () {
+      try {
+        var player = new Vimeo.Player(frame), started = false, done = {};
+        player.on('play', function () { if (started) return; started = true; mark(0); });
+        player.on('timeupdate', function (d) {
+          [25, 50, 75, 95].forEach(function (p) { if (!done[p] && d.percent * 100 >= p) { done[p] = true; mark(p); } });
+        });
+      } catch (e) {}
+    };
+    document.head.appendChild(s);
+    function mark(p) {
+      track(p ? 'video_' + p : 'video_start');
+      meta('trackCustom', p ? 'VideoWatched' + p : 'VideoStart', { content_name: 'Free Blueprint VSL', percent: p });
+      ga(p ? 'video_progress' : 'video_start', { video_title: 'Free Blueprint VSL', video_percent: p });
+    }
+  }
+
   /* Sends a sign-up to the Emailer. It stays saved in the browser until the Emailer answers,
      so a slow server is retried on the next page. Resolves with an error message only when the
      Emailer rejects the details. */
@@ -57,6 +111,7 @@
         var v = document.getElementById('vsl');
         v.innerHTML = '<iframe src="https://player.vimeo.com/video/' + VIMEO_ID + '?title=0&byline=0&portrait=0&dnt=1&playsinline=1" title="Free Blueprint video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
         v.hidden = false;
+        watchVideo(v.firstChild);
       }
       try { fetch(EMAILER + '/health').catch(function () {}); } catch (e) {}   /* wake the server early */
       var form = document.getElementById('optin'), err = document.getElementById('err'), btn = form.querySelector('button');
@@ -71,8 +126,8 @@
         Promise.race([send(lead), wait]).then(function (problem) {
           if (problem) return fail(problem);
           track('lead', { label: 'free-blueprint' });
-          try { window.fbq && window.fbq('track', 'Lead', { content_name: 'Free 100K Streams Blueprint' }); } catch (x) {}
-          try { window.gtag && window.gtag('event', 'generate_lead', { transport_type: 'beacon' }); } catch (x) {}
+          meta('track', 'Lead', { content_name: 'Free 100K Streams Blueprint' });
+          ga('generate_lead', { value: 0, currency: 'NGN' });
           setTimeout(function () { location.href = '/free/lunch/'; }, 300);
         });
       });
@@ -88,19 +143,31 @@
         any = true; a.href = link;
         a.addEventListener('click', function () { track('lunch_click', { value: +a.getAttribute('data-lunch'), label: 'free-blueprint' }); });
       });
+      meta('track', 'ViewContent', { content_name: 'Buy me lunch', content_type: 'product', currency: 'NGN' });
+      wireClicks();
       if (!any) location.replace('/free/bundle/');
     },
 
     /* Paystack brings lunch buyers to the bundle offer with ?lunch=AMOUNT&reference=... */
     afterLunch: function () {
       retry();
+      meta('track', 'ViewContent', { content_name: 'Artist Growth Bundle', content_ids: ['artist-growth-bundle'], content_type: 'product', value: 27750, currency: 'NGN' });
+      ga('view_item', { currency: 'NGN', value: 27750, items: [{ item_id: 'artist-growth-bundle', item_name: 'Artist Growth Bundle', price: 27750, quantity: 1 }] });
+      wireClicks();
       var m = /[?&]lunch=(2800|6900|13900)\b/.exec(location.search);
       var r = /[?&](?:reference|trxref)=([A-Za-z0-9._-]{1,64})/.exec(location.search);
       if (!m || !r || get('fp_lunch_' + r[1])) return;
       set('fp_lunch_' + r[1], '1');
       var value = +m[1];
-      try { window.fbq && window.fbq('track', 'Purchase', { content_name: 'Lunch', value: value, currency: 'NGN' }, { eventID: r[1] }); } catch (e) {}
+      meta('track', 'Purchase', { content_name: 'Lunch', content_ids: ['lunch'], content_type: 'product', value: value, currency: 'NGN' }, { eventID: r[1] });
+      ga('purchase', { transaction_id: r[1], value: value, currency: 'NGN', items: [{ item_id: 'lunch', item_name: 'Lunch', price: value, quantity: 1 }] });
       window.addEventListener('load', function () { track('purchase', { value: value, label: 'lunch' }); });
+    },
+
+    agi: function () {
+      retry();
+      meta('track', 'ViewContent', { content_name: 'Artist Growth Intensive', content_ids: ['artist-growth-intensive'], content_type: 'product', currency: 'NGN' });
+      wireClicks();
     },
 
     download: function () {
