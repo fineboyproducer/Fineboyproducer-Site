@@ -3,7 +3,7 @@
   'use strict';
 
   /* ===== settings ===== */
-  var VIMEO_ID = '1253892361';   /* the VSL on Vimeo */
+  var VIMEO_ID = '1254767176';   /* the VSL on Vimeo (100K-STREAMS-VSL) */
   /* One Paystack payment page per plate. Each page's "redirect after payment" address must be
      https://fineboyproducer.com.ng/free/bundle/?lunch=AMOUNT  (2800, 6900 or 13900).
      If all three are empty, the lunch step is skipped. */
@@ -72,6 +72,10 @@
     s.onload = function () {
       try {
         var player = new Vimeo.Player(frame), started = false, done = {};
+        /* Fit the box to the real video so there are no black bars, whatever shape a future VSL has. */
+        Promise.all([player.getVideoWidth(), player.getVideoHeight()]).then(function (d) {
+          if (d[0] && d[1]) frame.parentNode.style.aspectRatio = d[0] + ' / ' + d[1];
+        }).catch(function () {});
         player.on('play', function () { if (started) return; started = true; mark(0); });
         player.on('timeupdate', function (d) {
           [25, 50, 75, 95].forEach(function (p) { if (!done[p] && d.percent * 100 >= p) { done[p] = true; mark(p); } });
@@ -109,7 +113,8 @@
     optin: function () {
       if (VIMEO_ID) {
         var v = document.getElementById('vsl');
-        v.innerHTML = '<iframe src="https://player.vimeo.com/video/' + VIMEO_ID + '?title=0&byline=0&portrait=0&dnt=1&playsinline=1" title="Free Blueprint video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+        v.innerHTML = '<iframe src="https://player.vimeo.com/video/' + VIMEO_ID + '?title=0&byline=0&portrait=0&dnt=1&playsinline=1" title="100K-STREAMS-VSL" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+        v.style.aspectRatio = '4 / 3';   /* the 100K-STREAMS-VSL is 4:3; corrected below from the real video size */
         v.hidden = false;
         watchVideo(v.firstChild);
       }
