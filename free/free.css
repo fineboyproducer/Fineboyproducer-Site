@@ -24,3 +24,8 @@
 .no{margin-top:28px}
 .fun .btn--block{min-height:62px;padding-block:14px;line-height:1.35}
 .offer .apply-t{font-size:clamp(2.2rem,9vw,3rem);margin:6px 0 12px}
+
+.notice{background:#14110a;border:1px solid #b39a5c;border-radius:12px;padding:14px 16px;margin:0 0 20px;font-size:15px;line-height:1.5}
+.notice p{margin:0 0 8px}.notice p:last-child{margin:0}
+.notice form{display:grid;gap:10px;margin-top:8px}
+.notice input{width:100%;box-sizing:border-box}
