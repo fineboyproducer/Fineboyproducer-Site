@@ -16,6 +16,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/fp-theme.css">
 <link rel="stylesheet" href="/free/free.css">
+<meta name="fp-variant" content="free-a">
+<script>
+/* Split test: /free/ is page A, /free/b/ is page B. Each visitor gets one at random (50/50) and keeps it.
+   To end the test, set WINNER to 'A' or 'B' here and in /free/b/index.html: every visit then goes to that page.
+   Preview without saving: add ?ab=A or ?ab=B to the address. */
+(function () {
+  var WINNER = '';
+  try {
+    var m = /[?&]ab=(A|B)\b/.exec(location.search), l = window.localStorage, e = {};
+    try { e = JSON.parse(l.getItem('fp_exp') || '{}') || {}; } catch (x) {}
+    var v = m ? m[1] : (WINNER || e.freepage);
+    if (v !== 'A' && v !== 'B') v = Math.random() < 0.5 ? 'A' : 'B';
+    if (!m && e.freepage !== v) { e.freepage = v; l.setItem('fp_exp', JSON.stringify(e)); }
+    if (v === 'B') { window.__fpSplit = true; location.replace('/free/b/' + location.search + location.hash); }
+  } catch (x) {}
+})();
+</script>
 <script src="/free/free.js"></script>
 <script src="/track.js" defer></script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1790149552042782&ev=PageView&noscript=1" alt=""></noscript>

@@ -1,6 +1,7 @@
 /* Free Blueprint funnel: /free/ -> /free/lunch/ -> /free/bundle/ -> /free/apply/ -> /free/download/ (a note only; the Blueprint itself is emailed once lunch is verified) */
 (function () {
   'use strict';
+  if (window.__fpSplit) { window.fpFree = { optin: function () {}, lunch: function () {}, afterLunch: function () {}, agi: function () {}, download: function () {} }; return; }   /* being sent to the other /free/ page */
 
   /* ===== settings ===== */
   var VIMEO_ID = '1254767176';   /* the VSL on Vimeo (100K-STREAMS-VSL) */
