@@ -6,7 +6,7 @@
 <script>document.documentElement.classList.add('js');</script>
 <meta name="robots" content="noindex">
 <title>You're in — Artist Growth Bundle | Fineboy Producer</title>
-<meta name="description" content="Your Artist Growth Bundle is yours. One more step: the Artist Growth Intensive, direct access to Fineboy Producer, ₦99,700.">
+<meta name="description" content="Your Artist Growth Bundle is yours. One more step: the Artist Growth Intensive, direct access to Fineboy Producer, by application.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 
@@ -108,14 +108,10 @@ fbq('track', 'PageView');
     <div class="agi-grid">
       <div class="panel panel--top">
         <p class="offer-kicker">Artist Growth Intensive (AGI)</p>
-        <div class="price">
-          <span class="now"><span class="sr-only">Price </span>₦99,700</span>
-          <del class="was"><span class="sr-only">Normal price </span>₦1,300,000</del>
-        </div>
-        <p class="meta">Only 3 artists · Direct access to me</p>
-        <p class="offer-body">I normally charge ₦1.3M to work personally with an artist on their strategy. For this offer, I'm opening 3 spots at ₦99,700, limited because I put the time and attention into each artist myself. This isn't a mass program. It's direct access to me.</p>
-        <a class="btn" href="https://paystack.shop/pay/8-3yizk9hs" rel="noopener">Apply for my AGI spot — ₦99,700</a>
-        <p class="micro">Pay once. Book your strategy call immediately after.</p>
+        <p class="meta">By application · Direct access to me</p>
+        <p class="offer-body">I work with a small number of artists at a time, because I put the time and attention into each one myself. This isn't a mass program. It's direct access to me. Not every application is accepted.</p>
+        <a class="btn" data-apply href="https://tally.so/r/Y5dBVv" target="_blank" rel="noopener noreferrer">Apply for my AGI spot</a>
+        <p class="micro">Apply in a few minutes. If it's a fit, I'll reach out to you personally.</p>
         <a class="more textlink" href="../apply/">See everything that's included</a>
       </div>
       <div>
@@ -132,8 +128,8 @@ fbq('track', 'PageView');
     </div>
 
     <ol class="how" aria-label="How it works">
-      <li><span class="n" aria-hidden="true">01</span><strong>Apply for AGI</strong><span class="t">Pay ₦99,700 to secure your AGI spot.</span></li>
-      <li><span class="n" aria-hidden="true">02</span><strong>Book your call</strong><span class="t">Immediately after payment, book your strategy call.</span></li>
+      <li><span class="n" aria-hidden="true">01</span><strong>Apply for AGI</strong><span class="t">Fill in the short application so I can see where you are.</span></li>
+      <li><span class="n" aria-hidden="true">02</span><strong>We talk</strong><span class="t">If it's a fit, I'll reach out to you personally to talk through your career.</span></li>
       <li><span class="n" aria-hidden="true">03</span><strong>We deep-dive</strong><span class="t">Your music, positioning, promotion, platforms and current strategy.</span></li>
       <li><span class="n" aria-hidden="true">04</span><strong>Build your plan</strong><span class="t">You leave with personalized direction and guidance on implementation.</span></li>
     </ol>
@@ -169,25 +165,14 @@ fbq('track', 'PageView');
 })();
 </script>
 <script>
-/* Meta Pixel and Google Analytics events for this page. Wrapped so a blocked or slow Pixel can never affect the page or a payment link. */
+/* Meta Pixel and Google Analytics events for this page. Wrapped so a blocked or slow Pixel can never affect the page.
+   The application opens in a new tab, so nothing needs to wait for the Pixel. */
 (function () {
-  var P = { name: 'Artist Growth Intensive', id: 'artist-growth-intensive', value: 99700 };   /* value in NGN */
-  function track(ev) {
-    try { if (window.fbq) window.fbq('track', ev, { content_name: P.name, content_ids: [P.id], content_type: 'product', value: P.value, currency: 'NGN' }); } catch (e) {}
-    try { if (window.gtag) window.gtag('event', ev === 'ViewContent' ? 'view_item' : 'begin_checkout', { currency: 'NGN', value: P.value, items: [{ item_id: P.id, item_name: P.name, price: P.value, quantity: 1 }], transport_type: 'beacon' }); } catch (e) {}
-  }
-  Array.prototype.forEach.call(document.querySelectorAll('[data-pay], a[href^="https://paystack.shop/"]'), function (a) {
-    a.addEventListener('click', function (e) {
-      try {
-        track('InitiateCheckout');
-        var href = a.href;
-        var plain = e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && a.target !== '_blank';
-        /* Give the Pixel's request a moment to leave before the page does (only when the Pixel has actually loaded). */
-        if (plain && /^https:\/\//.test(href) && window.fbq && typeof window.fbq.callMethod === 'function') {
-          e.preventDefault();
-          setTimeout(function () { window.location.href = href; }, 250);
-        }
-      } catch (err) {}
+  Array.prototype.forEach.call(document.querySelectorAll('[data-apply]'), function (a) {
+    a.addEventListener('click', function () {
+      try { if (window.fbq) window.fbq('trackCustom', 'AGIApplyClick', { content_name: 'Artist Growth Intensive' }); } catch (e) {}
+      try { if (window.gtag) window.gtag('event', 'apply_click', { item_name: 'Artist Growth Intensive', transport_type: 'beacon' }); } catch (e) {}
+      try { window.fpTrack && window.fpTrack('apply_click', { label: 'bundle-thank-you' }); } catch (e) {}
     });
   });
 })();
