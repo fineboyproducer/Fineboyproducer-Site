@@ -1,4 +1,4 @@
-/* Free Blueprint funnel: /free/ -> /free/lunch/ -> /free/bundle/ -> /free/apply/ -> /free/download/ */
+/* Free Blueprint funnel: /free/ -> /free/lunch/ -> /free/bundle/ -> /free/apply/ -> /free/download/ (a note only; the Blueprint itself is emailed once lunch is verified) */
 (function () {
   'use strict';
 
@@ -11,7 +11,7 @@
   var EMAILER = 'https://emailer-0w2b.onrender.com/api/public/live';
   /* ==================== */
 
-  var PENDING = 'fp_free_pending';
+  var PENDING = 'fp_free_pending', EMAIL_KEY = 'fp_free_email', PAID_KEY = 'fp_free_paid';
   var ls = null;
   try { ls = window.localStorage; } catch (e) {}
   function get(k) { try { return ls && ls.getItem(k); } catch (e) { return null; } }
@@ -109,6 +109,40 @@
     if (lead) send(lead);
   }
 
+  /* Tells the emailer which payment to check. It asks Paystack itself, so nothing here can fake a payment. */
+  function claim(ref, typedEmail) {
+    var box = document.getElementById('claim');
+    if (!box) return;
+    var email = typedEmail || get(EMAIL_KEY);
+    box.hidden = false;
+    if (!email) {
+      box.innerHTML = '<p><strong>Lunch received. Thank you!</strong> Enter the email you signed up with and we\'ll send your Blueprint.</p><form novalidate><input type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" aria-label="Your email"><button class="btn btn--block" type="submit">Send my Blueprint</button></form><p class="err" hidden></p>';
+      var f = box.querySelector('form'), er = box.querySelector('.err');
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var v = f.querySelector('input').value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { er.textContent = 'Enter a valid email address.'; er.hidden = false; return; }
+        set(EMAIL_KEY, v); claim(ref, v);
+      });
+      return;
+    }
+    box.innerHTML = '<p>Lunch received. Thank you! Sending your Blueprint to <strong></strong>...</p>';
+    box.querySelector('strong').textContent = email;
+    fetch(EMAILER + '/free/claim', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ email: email, reference: ref }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok, msg: j.error }; }); })
+      .catch(function () { return { ok: false, msg: 'Could not reach the server. Refresh this page in a minute to try again.' }; })
+      .then(function (res) {
+        if (res.ok) {
+          set(PAID_KEY, '1');
+          box.innerHTML = '<p><strong>Lunch received. Thank you!</strong> Your Blueprint is on its way to <strong></strong>. Check spam or promotions if you don\'t see it in a minute.</p>';
+          box.querySelector('strong + strong').textContent = email;
+        } else {
+          box.innerHTML = '<p></p><p class="fine">Paid already? Reply to any email from me, or refresh this page to try again.</p>';
+          box.querySelector('p').textContent = res.msg || 'We could not confirm your payment yet.';
+        }
+      });
+  }
+
   window.fpFree = {
     optin: function () {
       if (VIMEO_ID) {
@@ -127,6 +161,7 @@
         if (!lead.first_name) return fail('Enter your first name.');
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(lead.email)) return fail('Enter a valid email address.');
         err.hidden = true; btn.disabled = true; btn.classList.add('is-loading');
+        set(EMAIL_KEY, lead.email); del(PAID_KEY);
         var wait = new Promise(function (res) { setTimeout(function () { res(''); }, 5000); });
         Promise.race([send(lead), wait]).then(function (problem) {
           if (problem) return fail(problem);
@@ -160,7 +195,8 @@
       ga('view_item', { currency: 'NGN', value: 27750, items: [{ item_id: 'artist-growth-bundle', item_name: 'Artist Growth Bundle', price: 27750, quantity: 1 }] });
       wireClicks();
       var m = /[?&]lunch=(2800|6900|13900)\b/.exec(location.search);
-      var r = /[?&](?:reference|trxref)=([A-Za-z0-9._-]{1,64})/.exec(location.search);
+      var r = /[?&](?:reference|trxref)=([A-Za-z0-9._=-]{6,100})/.exec(location.search);
+      if (m && r) claim(r[1]);
       if (!m || !r || get('fp_lunch_' + r[1])) return;
       set('fp_lunch_' + r[1], '1');
       var value = +m[1];
@@ -177,8 +213,11 @@
 
     download: function () {
       retry();
-      var a = document.querySelector('[data-download]');
-      a.addEventListener('click', function () { track('download', { label: 'free-blueprint' }); });
+      /* The Blueprint link is never on this page. It is only emailed after the lunch payment is verified. */
+      if (get(PAID_KEY) === '1') return;
+      document.getElementById('dl-h').innerHTML = 'Your Blueprint is <span class="gold">one step away.</span>';
+      document.getElementById('dl-p').textContent = 'Buy me lunch, from ₦2,800, and the download link is emailed to you straight away.';
+      document.getElementById('dl-btn').hidden = false;
     }
   };
 })();
