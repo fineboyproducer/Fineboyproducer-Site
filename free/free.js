@@ -78,6 +78,8 @@
           if (d[0] && d[1]) frame.parentNode.style.aspectRatio = d[0] + ' / ' + d[1];
         }).catch(function () {});
         player.on('play', function () { if (started) return; started = true; mark(0); });
+        /* When the video ends, go back to the start and pause, so Vimeo's end screen with suggested videos never shows. */
+        player.on('ended', function () { track('video_end'); player.setCurrentTime(0).then(function () { return player.pause(); }).catch(function () {}); });
         player.on('timeupdate', function (d) {
           [25, 50, 75, 95].forEach(function (p) { if (!done[p] && d.percent * 100 >= p) { done[p] = true; mark(p); } });
         });
@@ -148,7 +150,7 @@
     optin: function () {
       if (VIMEO_ID) {
         var v = document.getElementById('vsl');
-        v.innerHTML = '<iframe src="https://player.vimeo.com/video/' + VIMEO_ID + '?title=0&byline=0&portrait=0&dnt=1&playsinline=1" title="100K-STREAMS-VSL" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+        v.innerHTML = '<iframe src="https://player.vimeo.com/video/' + VIMEO_ID + '?title=0&byline=0&portrait=0&badge=0&like=0&watchlater=0&share=0&speed=0&pip=0&dnt=1&playsinline=1" title="100K-STREAMS-VSL" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
         v.style.aspectRatio = '4 / 3';   /* the 100K-STREAMS-VSL is 4:3; corrected below from the real video size */
         v.hidden = false;
         watchVideo(v.firstChild);
