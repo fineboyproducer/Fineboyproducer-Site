@@ -353,7 +353,8 @@ footer a{text-decoration:none;border-bottom:1px solid var(--gold-deep)}
 
 /* Offer timer. Config lives here so the page can close before it paints. */
 var OFFER_END   = "";   // Optional fixed close time, e.g. "2026-11-18T18:00:00+01:00". Empty = OFFER_HOURS per visitor from first visit.
-var OFFER_HOURS = 3;
+var OFFER_HOURS = 0.75;   // 45 minutes
+var RESTART_AFTER_HOURS = 24; // a visitor who comes back this long after their window closed gets one more window (never a third)
 (function(){
   var owner=document.documentElement.classList.contains('fp-owner'), E;
   if(owner){ E=Date.now()+OFFER_HOURS*3600000; }          // owner device: timer restarts on every visit, never closes
@@ -363,6 +364,11 @@ var OFFER_HOURS = 3;
       var s=localStorage.getItem('agb_offer_start');
       if(!s){ s=String(Date.now()); localStorage.setItem('agb_offer_start',s); }
       E=parseInt(s,10)+OFFER_HOURS*3600000;
+      if(Date.now()>=E){                                    // first window is over: one second chance after a day
+        var r=localStorage.getItem('agb_offer_restart');
+        if(!r && Date.now()>=E+RESTART_AFTER_HOURS*3600000){ r=String(Date.now()); localStorage.setItem('agb_offer_restart',r); }
+        if(r) E=parseInt(r,10)+OFFER_HOURS*3600000;
+      }
     }catch(e){ E=Date.now()+OFFER_HOURS*3600000; }
   }
   window.__offerEnd=E;
@@ -403,7 +409,7 @@ var OFFER_HOURS = 3;
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top">Fineboy <span>Producer</span></a>
-    <div class="timer-pill" aria-live="off"><i></i><span>Offer ends in <b class="mono" data-countdown>03:00:00</b></span></div>
+    <div class="timer-pill" aria-live="off"><i></i><span>Offer ends in <b class="mono" data-countdown>00:45:00</b></span></div>
   </div>
 </header>
 
@@ -842,7 +848,7 @@ var OFFER_HOURS = 3;
 </footer>
 
 <div class="bar" id="bar" aria-hidden="true">
-  <div class="p"><b>₦27,750</b><span>Ends in <i class="mono" style="font-style:normal" data-countdown>03:00:00</i></span></div>
+  <div class="p"><b>₦27,750</b><span>Ends in <i class="mono" style="font-style:normal" data-countdown>00:45:00</i></span></div>
   <a class="btn btn-jump" href="#offer" data-jump>Get the Bundle</a>
   <a class="btn btn-buy" data-cta href="/checkout/">Get the Bundle</a>
 </div>
