@@ -112,6 +112,26 @@
     if (lead) send(lead);
   }
 
+  /* The Blueprint link, for someone who signed up. Empty if the emailer does not know them. */
+  function blueprintLink(email) {
+    return fetch(EMAILER + '/free/link', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ email: email }) })
+      .then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { return (j && j.url) || ''; }).catch(function () { return ''; });
+  }
+  /* Bundle page, straight after sign-up: confirm the Blueprint is coming and offer it right now. */
+  function welcome() {
+    var box = document.getElementById('claim'), email = get(EMAIL_KEY), fresh = false;
+    try { fresh = sessionStorage.getItem('fp_free_new') === '1'; } catch (e) {}
+    if (!box || !email || !fresh || /[?&]lunch=/.test(location.search)) return;
+    box.hidden = false;
+    box.innerHTML = '<p><strong>Your Blueprint is on its way to <span></span>.</strong> Check spam or promotions if you don\'t see it in a minute.</p><a class="btn btn--block" id="dl-now" href="#" hidden>Download it now</a>';
+    box.querySelector('span').textContent = email;
+    blueprintLink(email).then(function (url) {
+      if (!url) return;
+      var a = document.getElementById('dl-now'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.hidden = false;
+      a.addEventListener('click', function () { track('download', { label: 'free-blueprint' }); });
+    });
+  }
+
   /* Tells the emailer which payment to check. It asks Paystack itself, so nothing here can fake a payment. */
   function claim(ref, typedEmail) {
     var box = document.getElementById('claim');
@@ -171,7 +191,8 @@
           track('lead', { label: 'free-blueprint' });
           meta('track', 'Lead', { content_name: 'Free 100K Streams Blueprint' });
           ga('generate_lead', { value: 0, currency: 'NGN' });
-          setTimeout(function () { location.href = '/free/lunch/'; }, 300);
+          try { sessionStorage.setItem('fp_free_new', '1'); } catch (e) {}
+          setTimeout(function () { location.href = '/free/bundle/'; }, 300);
         });
       });
       window.addEventListener('pageshow', function () { btn.disabled = false; btn.classList.remove('is-loading'); });
@@ -199,7 +220,7 @@
       wireClicks();
       var m = /[?&]lunch=(2800|6900|13900)\b/.exec(location.search);
       var r = /[?&](?:reference|trxref)=([A-Za-z0-9._=-]{6,100})/.exec(location.search);
-      if (m && r) claim(r[1]);
+      if (m && r) claim(r[1]); else welcome();
       if (!m || !r || get('fp_lunch_' + r[1])) return;
       set('fp_lunch_' + r[1], '1');
       var value = +m[1];
@@ -216,11 +237,14 @@
 
     download: function () {
       retry();
-      /* The Blueprint link is never on this page. It is only emailed after the lunch payment is verified. */
-      if (get(PAID_KEY) === '1') return;
-      document.getElementById('dl-h').innerHTML = 'Your Blueprint is <span class="gold">one step away.</span>';
-      document.getElementById('dl-p').textContent = 'Buy me lunch, from ₦2,800, and the download link is emailed to you straight away.';
-      document.getElementById('dl-btn').hidden = false;
+      /* The Blueprint link comes from the emailer, only for someone who signed up. It is never written in this page. */
+      var email = get(EMAIL_KEY), a = document.getElementById('dl-btn');
+      if (!email) { document.getElementById('dl-p').innerHTML = 'We emailed the download link when you signed up. <a class="textlink" href="/free/">Sign up here</a> if you haven\'t yet.'; return; }
+      blueprintLink(email).then(function (url) {
+        if (!url) return;
+        a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.hidden = false;
+        a.addEventListener('click', function () { track('download', { label: 'free-blueprint' }); });
+      });
     }
   };
 })();
