@@ -154,13 +154,8 @@
     try { fresh = sessionStorage.getItem('fp_free_new') === '1'; } catch (e) {}
     if (!box || !email || !fresh || /[?&]lunch=/.test(location.search)) return;
     box.hidden = false;
-    box.innerHTML = '<p><strong>Your Blueprint is on its way to <span></span>.</strong> Check spam or promotions.</p><a class="btn" id="dl-now" href="#" hidden>Download it now</a>';
+    box.innerHTML = '<p><strong>Your Blueprint is on its way to <span></span>.</strong> Check spam or promotions.</p>';
     box.querySelector('span').textContent = email;
-    blueprintLink(email).then(function (url) {
-      if (!url) return;
-      var a = document.getElementById('dl-now'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.hidden = false;
-      a.addEventListener('click', function () { track('download', { label: 'free-blueprint' }); });
-    });
   }
 
   /* Tells the emailer which payment to check. It asks Paystack itself, so nothing here can fake a payment. */
