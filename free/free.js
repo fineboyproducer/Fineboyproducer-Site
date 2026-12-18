@@ -201,7 +201,7 @@
     optin: function () {
       if (YT_ID) {
         var y = document.getElementById('vsl');
-        y.innerHTML = '<iframe id="vsl-yt" src="https://www.youtube.com/embed/' + YT_ID + '?enablejsapi=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&fs=1" title="100K-STREAMS-VSL" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+        y.innerHTML = '<iframe id="vsl-yt" src="https://www.youtube.com/embed/' + YT_ID + '?enablejsapi=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&cc_load_policy=0" title="100K-STREAMS-VSL" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
         y.className += ' vert';          /* a vertical (9:16) reel: sized by height so the page stays one screen */
         y.hidden = false;
         watchYouTube(y.firstChild);
