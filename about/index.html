@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>About Fineboy Producer | Strategy Before Streams</title>
 <meta name="description" content="Meet Fineboy Producer — a music producer and music-growth strategist helping serious artists approach music with clearer strategy, stronger positioning and smarter growth systems.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#070d1f">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://fineboyproducer.com.ng/about">
 
@@ -49,13 +49,13 @@
    Tokens first. If the rest of the site already defines these, swap them here.
    ========================================================================== */
 :root{
-  --black:#000000;
-  --charcoal:#111111;
+  --black:#070d1f;
+  --charcoal:#0b1430;
   --graphite:#1b1b1b;
   --white:#f2f2f0;
   --text:#d6d6d2;
   --mute:#9b9b96;
-  --gold:#b39b63;
+  --gold:#5b8cff;
   --line:rgba(242,242,240,.14);
   --line-dark:rgba(0,0,0,.16);
 
@@ -95,10 +95,10 @@ a{color:inherit}
 ul,ol{list-style:none;padding:0}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-::selection{background:var(--gold);color:#000}
+::selection{background:var(--gold);color:#070d1f}
 
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-.skip{position:fixed;left:16px;top:-80px;z-index:200;background:var(--white);color:#000;padding:12px 18px;font-family:var(--font-display);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:top .2s}
+.skip{position:fixed;left:16px;top:-80px;z-index:200;background:var(--white);color:#070d1f;padding:12px 18px;font-family:var(--font-display);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:top .2s}
 .skip:focus{top:16px}
 
 /* ---------- Layout ---------- */
@@ -106,7 +106,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col-gap)}
 .section{position:relative;padding-block:var(--pad,clamp(96px,14vw,180px))}
 .bg-charcoal{background:var(--charcoal)}
-.bg-light{background:var(--white);color:#141414}
+.bg-light{background:var(--white);color:#0d1730}
 .bg-light::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--grain-dark);opacity:.09}
 .bg-light > *{position:relative}
 
@@ -121,7 +121,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   color:var(--white);
   text-wrap:balance;
 }
-.bg-light .display{color:#0a0a0a}
+.bg-light .display{color:#070d1f}
 .h2{font-size:clamp(2.6rem,6.4vw,5.6rem)}
 .label{
   font-family:var(--font-display);
@@ -137,8 +137,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .prose p{max-width:31em}
 .prose p + p{margin-top:1.25em}
 .prose .strong{color:var(--white)}
-.bg-light .prose{color:#2a2a2a}
-.bg-light .prose .strong{color:#000}
+.bg-light .prose{color:#1b2a4f}
+.bg-light .prose .strong{color:#070d1f}
 
 /* ---------- Motion primitives ---------- */
 html.js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
@@ -160,10 +160,10 @@ html.js .rv.in{opacity:1;transform:none}
   border:1px solid var(--white);color:var(--white);
   transition:background-color .3s,color .3s,border-color .3s;
 }
-.btn:hover{background:var(--white);color:#000}
+.btn:hover{background:var(--white);color:#070d1f}
 .btn:hover .arr{transform:translateX(5px)}
-.btn-solid{background:var(--white);color:#000}
-.btn-solid:hover{background:var(--gold);border-color:var(--gold);color:#000}
+.btn-solid{background:var(--white);color:#070d1f}
+.btn-solid:hover{background:var(--gold);border-color:var(--gold);color:#070d1f}
 
 /* ==========================================================================
    NAV
@@ -343,11 +343,11 @@ html.js .fw li.in .fw-word{opacity:1;transform:none}
 .producer-head{grid-column:1 / span 6}
 .producer-head .h2{max-width:8em}
 .producer-copy{grid-column:8 / span 5;padding-top:.6em}
-.producer-copy .lead{font-size:clamp(1.25rem,1.1rem + .8vw,1.65rem);line-height:1.4;color:#000}
+.producer-copy .lead{font-size:clamp(1.25rem,1.1rem + .8vw,1.65rem);line-height:1.4;color:#070d1f}
 .producer-copy .lead + p{margin-top:1em}
 .producer-list{margin-top:1.6em;border-top:1px solid var(--line-dark)}
 .producer-list li{padding-block:.55em;border-bottom:1px solid var(--line-dark);font-style:italic}
-.pw{margin-top:clamp(56px,9vw,128px);border-top:1px solid #0a0a0a}
+.pw{margin-top:clamp(56px,9vw,128px);border-top:1px solid #070d1f}
 .pw li{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:clamp(8px,1.4vw,20px);border-bottom:1px solid var(--line-dark);font-family:var(--font-display);font-weight:800;font-stretch:70%;text-transform:uppercase;line-height:.9;font-size:clamp(3.6rem,13.5vw,13rem);color:rgba(10,10,10,var(--o))}
 
 /* ==========================================================================
@@ -422,7 +422,7 @@ html.js .fw li.in .fw-word{opacity:1;transform:none}
   .nav-panel{
     display:flex;flex-direction:column;justify-content:space-between;gap:40px;
     position:fixed;inset:var(--nav-h) 0 0 0;padding:clamp(28px,8vw,48px) var(--gutter) calc(32px + env(safe-area-inset-bottom));
-    background:#000;overflow-y:auto;
+    background:#070d1f;overflow-y:auto;
     opacity:0;visibility:hidden;transform:translateY(-8px);
     transition:opacity .3s,transform .3s,visibility 0s linear .3s;
   }
@@ -528,8 +528,8 @@ fbq('track', 'PageView');
   <symbol id="arr" viewBox="0 0 24 12"><path d="M0 6h22M16 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/></symbol>
   <defs>
     <linearGradient id="curveFade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#b39b63" stop-opacity=".45"/>
-      <stop offset="100%" stop-color="#b39b63" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#5b8cff" stop-opacity=".45"/>
+      <stop offset="100%" stop-color="#5b8cff" stop-opacity="0"/>
     </linearGradient>
   </defs>
 </svg>
