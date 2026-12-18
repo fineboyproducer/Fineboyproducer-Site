@@ -47,3 +47,8 @@
 .offer .clock b{display:inline-block;min-width:3.2em;font:800 1.5rem/1 var(--display);color:var(--gold);font-variant-numeric:tabular-nums;vertical-align:-2px}
 .offer .clock.over{color:var(--mute)}
 .offer .clock.over b{font-size:1rem;color:var(--paper);min-width:0}
+
+/* offer clock pinned to the top of the bundle page */
+.topclock{position:sticky;top:0;z-index:30;background:var(--gold);color:#111;text-align:center;padding:7px 12px;font-size:.85rem;font-weight:600;letter-spacing:.04em}
+.topclock b{font:800 1.1rem/1 var(--display);font-variant-numeric:tabular-nums;margin-left:4px}
+.topclock.over{background:#2a2a2a;color:var(--paper)}

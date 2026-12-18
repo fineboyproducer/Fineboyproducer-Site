@@ -23,6 +23,7 @@
 </head>
 <body>
 <header class="site-header"><div class="wrap nav"><a class="brand" href="/">Fineboy Producer</a></div></header>
+<div class="topclock" id="topclock" role="timer" aria-live="off">Offer ends in <b id="topclk">15:00</b></div>
 <main class="fun">
 <div class="notice" id="claim" hidden></div>
 <h1 class="display">Congratulations on getting the Blueprint. <span class="gold">Your order isn't complete yet.</span></h1>
@@ -53,7 +54,7 @@
    TODO (COMPULSORY, tell the owner): the full-price button still uses the same 27,750 payment link. Make a Paystack link for 450,000 and put it in LINK_AFTER. */
 (function () {
   var MINUTES = 15, LINK_AFTER = '/checkout/', KEY = 'fp_bundle_t0';
-  var clk = document.getElementById('clk'), clock = document.getElementById('clock'), was = document.getElementById('was'), now = document.getElementById('now'), buy = document.getElementById('buy');
+  var tc = document.getElementById('topclock'), tck = document.getElementById('topclk'), clk = document.getElementById('clk'), clock = document.getElementById('clock'), was = document.getElementById('was'), now = document.getElementById('now'), buy = document.getElementById('buy');
   if (!clk) return;
   var t0 = Date.now();
   try {
@@ -69,6 +70,7 @@
       clearInterval(timer);
       clock.innerHTML = 'The offer has ended. The price is now <b>₦450,000</b>.';
       clock.className += ' over';
+      if (tc) { tc.className += ' over'; tc.textContent = 'Offer ended. Price is now ₦450,000'; }
       was.hidden = true;
       now.textContent = '₦450,000';
       buy.setAttribute('href', LINK_AFTER);
@@ -76,6 +78,7 @@
     }
     var m = Math.floor(left / 60000), sec = Math.floor(left % 60000 / 1000);
     clk.textContent = pad(m) + ':' + pad(sec);
+    if (tck) tck.textContent = pad(m) + ':' + pad(sec);
   }
   tick(); timer = setInterval(tick, 1000);
 })();
