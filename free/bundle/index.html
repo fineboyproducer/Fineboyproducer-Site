@@ -36,15 +36,49 @@
   <li><img src="/bundle/assets/community.jpg" alt="Artist Community Access cover" loading="lazy"><b>Artist Community Access</b></li>
 </ul>
 <p class="big">Picture your next release: you know what to do on day 1, day 7 and day 30. No more guessing. And you'll learn how to get fans who know your lyrics word for word.</p>
-<div class="panel offer">
-  <p class="was"><del>₦450,000</del></p>
-  <p class="now">₦27,750</p>
+<div class="panel offer" id="offer">
+  <p class="clock" id="clock">Offer ends in <b id="clk">15:00</b></p>
+  <p class="was" id="was"><del>₦450,000</del></p>
+  <p class="now" id="now">₦27,750</p>
   <p>90-day "No Long Talk" money-back guarantee.</p>
   <p class="label">For the artist who is tired of spending money blindly on music promotion.</p>
-  <a class="btn btn--block" data-cta="free-oto" data-value="27750" href="/checkout/">Yes, give me the full plan</a>
+  <a class="btn btn--block" id="buy" data-cta="free-oto" data-value="27750" href="/checkout/">Yes, give me the full plan</a>
 </div>
 <p class="no"><a class="textlink" href="/free/apply/">No thanks, I'll figure out the rest myself</a></p>
 </main>
 <script>fpFree.afterLunch();</script>
+<script>
+/* 15-minute offer clock. It starts the first time this visitor opens the page and is saved, so a refresh does not restart it.
+   When it ends the page shows the full price of 450,000 naira.
+   TODO (COMPULSORY, tell the owner): the full-price button still uses the same 27,750 payment link. Make a Paystack link for 450,000 and put it in LINK_AFTER. */
+(function () {
+  var MINUTES = 15, LINK_AFTER = '/checkout/', KEY = 'fp_bundle_t0';
+  var clk = document.getElementById('clk'), clock = document.getElementById('clock'), was = document.getElementById('was'), now = document.getElementById('now'), buy = document.getElementById('buy');
+  if (!clk) return;
+  var t0 = Date.now();
+  try {
+    if (/[?&]timer=reset\b/.test(location.search)) localStorage.removeItem(KEY);   /* owner preview: start the clock again */
+    var saved = +localStorage.getItem(KEY);
+    if (saved > 0 && saved <= Date.now()) t0 = saved; else localStorage.setItem(KEY, String(t0));
+  } catch (e) {}
+  var end = t0 + MINUTES * 60000, timer;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function tick() {
+    var left = end - Date.now();
+    if (left <= 0) {
+      clearInterval(timer);
+      clock.innerHTML = 'The offer has ended. The price is now <b>₦450,000</b>.';
+      clock.className += ' over';
+      was.hidden = true;
+      now.textContent = '₦450,000';
+      buy.setAttribute('href', LINK_AFTER);
+      return;
+    }
+    var m = Math.floor(left / 60000), sec = Math.floor(left % 60000 / 1000);
+    clk.textContent = pad(m) + ':' + pad(sec);
+  }
+  tick(); timer = setInterval(tick, 1000);
+})();
+</script>
 </body>
 </html>
