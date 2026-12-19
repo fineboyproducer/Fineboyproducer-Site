@@ -4,8 +4,8 @@
   if (window.__fpSplit) { window.fpFree = { optin: function () {}, lunch: function () {}, afterLunch: function () {}, agi: function () {}, download: function () {} }; return; }   /* being sent to the other /free/ page */
 
   /* ===== settings ===== */
-  var YT_ID = 'v48u77v8Mb0';       /* the VSL on YouTube (vertical reel). Set to '' to go back to the Vimeo VSL below. */
-  var VIMEO_ID = '1254767176';   /* the VSL on Vimeo (100K-STREAMS-VSL) */
+  var YT_ID = '';       /* the VSL on YouTube (vertical reel). Set to '' to go back to the Vimeo VSL below. */
+  var VIMEO_ID = '1256703296';   /* the VSL on Vimeo (vertical reel) */
   /* One Paystack payment page per plate. Each page's "redirect after payment" address must be
      https://fineboyproducer.com.ng/free/bundle/?lunch=AMOUNT  (2800, 6900 or 13900).
      If all three are empty, the lunch step is skipped. */
@@ -76,8 +76,14 @@
         var player = new Vimeo.Player(frame), started = false, done = {};
         /* Fit the box to the real video so there are no black bars, whatever shape a future VSL has. */
         Promise.all([player.getVideoWidth(), player.getVideoHeight()]).then(function (d) {
-          if (d[0] && d[1]) frame.parentNode.style.aspectRatio = d[0] + ' / ' + d[1];
+          if (d[0] && d[1]) { var bx = frame.parentNode; if (bx.className.indexOf('vert') > -1) bx.style.width = 'calc(var(--h) * ' + d[0] + ' / ' + d[1] + ')'; else bx.style.aspectRatio = d[0] + ' / ' + d[1]; }
         }).catch(function () {});
+        /* No player controls: tap the video to play or pause. */
+        if (frame.parentNode.className.indexOf('vert') > -1) {
+          var tap = document.createElement('div'); tap.style.cssText = 'position:absolute;inset:0;cursor:pointer;z-index:2';
+          frame.parentNode.appendChild(tap);
+          tap.addEventListener('click', function () { player.getPaused().then(function (p) { return p ? player.play() : player.pause(); }).catch(function () {}); });
+        }
         player.on('play', function () { if (started) return; started = true; mark(0); });
         /* When the video ends, go back to the start and pause, so Vimeo's end screen with suggested videos never shows. */
         player.on('ended', function () { track('video_end'); player.setCurrentTime(0).then(function () { return player.pause(); }).catch(function () {}); });
@@ -202,8 +208,8 @@
         watchYouTube(y.firstChild);
       } else if (VIMEO_ID) {
         var v = document.getElementById('vsl');
-        v.innerHTML = '<iframe src="https://player.vimeo.com/video/' + VIMEO_ID + '?title=0&byline=0&portrait=0&badge=0&like=0&watchlater=0&share=0&speed=0&pip=0&dnt=1&playsinline=1" title="100K-STREAMS-VSL" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
-        v.style.aspectRatio = '4 / 3';   /* the 100K-STREAMS-VSL is 4:3; corrected below from the real video size */
+        v.innerHTML = '<iframe src="https://player.vimeo.com/video/' + VIMEO_ID + '?title=0&byline=0&portrait=0&badge=0&like=0&watchlater=0&share=0&speed=0&pip=0&dnt=1&playsinline=1&controls=0&keyboard=0&fullscreen=0&vimeo_logo=0" title="100K-STREAMS-VSL" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+        v.className += ' vert';          /* vertical reel: sized by height so the page stays one screen */
         v.hidden = false;
         watchVideo(v.firstChild);
       }
