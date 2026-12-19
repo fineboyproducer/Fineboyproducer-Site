@@ -76,7 +76,7 @@
         var player = new Vimeo.Player(frame), started = false, done = {};
         /* Fit the box to the real video so there are no black bars, whatever shape a future VSL has. */
         Promise.all([player.getVideoWidth(), player.getVideoHeight()]).then(function (d) {
-          if (d[0] && d[1]) { var bx = frame.parentNode; if (bx.className.indexOf('vert') > -1) bx.style.width = 'calc(var(--h) * ' + d[0] + ' / ' + d[1] + ')'; else bx.style.aspectRatio = d[0] + ' / ' + d[1]; }
+          if (d[0] && d[1]) { var bx = frame.parentNode; if (bx.className.indexOf('vert') > -1) { bx.style.setProperty('aspect-ratio', d[0] + ' / ' + d[1], 'important'); bx.style.height = 'auto'; bx.style.width = 'min(calc(var(--h) * ' + d[0] + ' / ' + d[1] + '), 520px, 100vw - 48px)'; } else bx.style.aspectRatio = d[0] + ' / ' + d[1]; }
         }).catch(function () {});
         /* No player controls: tap the video to play or pause. */
         if (frame.parentNode.className.indexOf('vert') > -1) {
