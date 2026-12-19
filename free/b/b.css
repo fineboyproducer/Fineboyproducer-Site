@@ -114,6 +114,6 @@ section{padding:56px 0}
   .hero.one .optin{grid-area:form}
 }
 
-@media(max-width:819px){.hero.one .kicker{display:none}.hero.one h1{font-size:clamp(1.45rem,6.2vw,2rem)}.vsl.vert{margin-bottom:10px}.top{padding:8px 20px}}
+@media(max-width:819px){.vsl.vert{width:100%!important;background:transparent;border:0}.hero.one .kicker{display:none}.hero.one h1{font-size:clamp(1.45rem,6.2vw,2rem)}.vsl.vert{margin-bottom:10px}.top{padding:8px 20px}}
 
 @media(max-height:700px) and (max-width:819px){.vsl.vert{--h:min(25vh,210px)}.hero.one .fine{display:none}}

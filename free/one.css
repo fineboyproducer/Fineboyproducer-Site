@@ -18,6 +18,6 @@
   .fun.one .optin{grid-area:form}
 }
 
-@media(max-width:819px){.fun.one .label{display:none}.fun.one h1{font-size:clamp(1.45rem,6.2vw,2rem)}.fun.one .vsl.vert{margin-bottom:10px}.site-header .nav{padding-top:8px;padding-bottom:8px}}
+@media(max-width:819px){.vsl.vert{width:100%!important;background:transparent}.fun.one .label{display:none}.fun.one h1{font-size:clamp(1.45rem,6.2vw,2rem)}.fun.one .vsl.vert{margin-bottom:10px}.site-header .nav{padding-top:8px;padding-bottom:8px}}
 
 @media(max-height:700px) and (max-width:819px){.fun.one .vsl.vert,.vsl.vert{--h:min(25vh,210px)}.fun.one .fine,.hero.one .fine{display:none}}

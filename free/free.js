@@ -76,7 +76,7 @@
         var player = new Vimeo.Player(frame), started = false, done = {};
         /* Fit the box to the real video so there are no black bars, whatever shape a future VSL has. */
         Promise.all([player.getVideoWidth(), player.getVideoHeight()]).then(function (d) {
-          if (d[0] && d[1]) { var bx = frame.parentNode; if (bx.className.indexOf('vert') > -1) { bx.style.setProperty('aspect-ratio', d[0] + ' / ' + d[1], 'important'); bx.style.height = 'auto'; bx.style.width = 'min(calc(var(--h) * ' + d[0] + ' / ' + d[1] + '), 520px, 100vw - 48px)'; } else bx.style.aspectRatio = d[0] + ' / ' + d[1]; }
+          if (d[0] && d[1] && frame.parentNode.className.indexOf('vert') < 0) frame.parentNode.style.aspectRatio = d[0] + ' / ' + d[1];
         }).catch(function () {});
         /* No player controls: tap the video to play or pause. */
         if (frame.parentNode.className.indexOf('vert') > -1) {
@@ -208,7 +208,7 @@
         watchYouTube(y.firstChild);
       } else if (VIMEO_ID) {
         var v = document.getElementById('vsl');
-        v.innerHTML = '<iframe src="https://player.vimeo.com/video/' + VIMEO_ID + '?title=0&byline=0&portrait=0&badge=0&like=0&watchlater=0&share=0&speed=0&pip=0&dnt=1&playsinline=1&controls=0&keyboard=0&fullscreen=0&vimeo_logo=0" title="100K-STREAMS-VSL" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+        v.innerHTML = '<iframe src="https://player.vimeo.com/video/' + VIMEO_ID + '?title=0&byline=0&portrait=0&badge=0&like=0&watchlater=0&share=0&speed=0&pip=0&dnt=1&playsinline=1&transparent=1&controls=0&keyboard=0&fullscreen=0&vimeo_logo=0" title="100K-STREAMS-VSL" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
         v.className += ' vert';          /* vertical reel: sized by height so the page stays one screen */
         v.hidden = false;
         watchVideo(v.firstChild);
