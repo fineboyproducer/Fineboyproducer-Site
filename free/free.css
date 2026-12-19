@@ -10,7 +10,7 @@
 .optin,.offer{text-align:left;padding:24px}
 .offer{text-align:center;margin:28px 0}
 .optin label{display:block;font-weight:600;color:var(--paper);margin:0 0 6px}
-.optin input{width:100%;min-height:52px;margin-bottom:16px;padding:0 14px;background:#000;color:var(--bone);border:1px solid var(--line);font:400 1rem var(--sans)}
+.optin input{width:100%;min-height:52px;margin-bottom:16px;padding:0 14px;background:#080b18;color:var(--bone);border:1px solid var(--line);font:400 1rem var(--sans)}
 .optin .trap{position:absolute;left:-9999px;width:1px}
 .optin .fine{margin:12px 0 0;text-align:center}
 .err{color:var(--error)}
@@ -25,15 +25,15 @@
 .fun .btn--block{min-height:62px;padding-block:14px;line-height:1.35}
 .offer .apply-t{font-size:clamp(2.2rem,9vw,3rem);margin:6px 0 12px}
 
-.notice{background:#14110a;border:1px solid #b39a5c;border-radius:12px;padding:14px 16px;margin:0 0 20px;font-size:15px;line-height:1.5}
+.notice{background:#14110a;border:1px solid #7d94ff;border-radius:12px;padding:14px 16px;margin:0 0 20px;font-size:15px;line-height:1.5}
 .notice p{margin:0 0 8px}.notice p:last-child{margin:0}
 .notice form{display:grid;gap:10px;margin-top:8px}
 .notice input{width:100%;box-sizing:border-box}
 
 .proof{margin:36px 0 8px}
 .proof figure{margin:0}
-.proof img{width:100%;height:auto;display:block;border:1px solid #2a2a2a}
-.proof figcaption{margin-top:16px;padding-left:14px;border-left:2px solid #b39a5c;line-height:1.55;font-size:15px}
+.proof img{width:100%;height:auto;display:block;border:1px solid #1f2646}
+.proof figcaption{margin-top:16px;padding-left:14px;border-left:2px solid #7d94ff;line-height:1.55;font-size:15px}
 .proof figcaption b{display:block;margin-bottom:6px;text-transform:uppercase;font-size:1.1rem}
 .proof figure+figure{margin-top:28px}
 .endcta{margin:36px 0 24px;text-align:center}.endcta .big{margin-bottom:16px}
@@ -49,6 +49,6 @@
 .offer .clock.over b{font-size:1rem;color:var(--paper);min-width:0}
 
 /* offer clock pinned to the top of the bundle page */
-.topclock{position:sticky;top:0;z-index:30;background:var(--gold);color:#111;text-align:center;padding:7px 12px;font-size:.85rem;font-weight:600;letter-spacing:.04em}
+.topclock{position:sticky;top:0;z-index:30;background:var(--gold);color:#0d1124;text-align:center;padding:7px 12px;font-size:.85rem;font-weight:600;letter-spacing:.04em}
 .topclock b{font:800 1.1rem/1 var(--display);font-variant-numeric:tabular-nums;margin-left:4px}
-.topclock.over{background:#2a2a2a;color:var(--paper)}
+.topclock.over{background:#1f2646;color:var(--paper)}

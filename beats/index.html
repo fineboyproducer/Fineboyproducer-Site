@@ -7,7 +7,7 @@
 <title>Beats by Fineboy Producer | Original Music for Artists</title>
 <meta name="description" content="Explore original beats by Fineboy Producer and find the sound for your next record. Listen, choose your license and start creating.">
 <meta name="keywords" content="Fineboy Producer beats, beats for artists, Afrobeat instrumentals, music producer, original beats, producer beats, buy beats">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#080b18">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fineboy Producer">
@@ -29,16 +29,16 @@
    (colors, fonts, spacing) so this page inherits any future change.
    ========================================================================== */
 :root{
-  --black:#000;
-  --char:#101010;
-  --char-2:#1a1a1a;
-  --paper:#f0ede6;
-  --white:#f5f3ee;
-  --gold:#b59b63;
-  --muted:#9c9a94;
-  --dim:#77756f;
-  --line:rgba(245,243,238,.16);
-  --line-strong:rgba(245,243,238,.32);
+  --black:#080b18;
+  --char:#0d1124;
+  --char-2:#171d3a;
+  --paper:#eef1fb;
+  --white:#f4f6fd;
+  --gold:#7d94ff;
+  --muted:#9a9fb4;
+  --dim:#767b94;
+  --line:rgba(242,244,252,.16);
+  --line-strong:rgba(242,244,252,.32);
 
   --font-display:"Archivo","Arial Narrow","Helvetica Neue",Arial,sans-serif;
   --font-body:"Newsreader",Georgia,"Times New Roman",serif;
@@ -67,11 +67,11 @@ a{color:inherit}
 img,iframe{max-width:100%}
 
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.skip{position:absolute;left:1rem;top:-4rem;z-index:200;background:var(--white);color:#000;padding:.8rem 1.1rem;font:600 .8rem/1 var(--font-display);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.skip{position:absolute;left:1rem;top:-4rem;z-index:200;background:var(--white);color:#080b18;padding:.8rem 1.1rem;font:600 .8rem/1 var(--font-display);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
 .skip:focus{top:1rem}
 
 :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-.on-paper :focus-visible{outline-color:#000}
+.on-paper :focus-visible{outline-color:#080b18}
 
 .wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
 
@@ -103,7 +103,7 @@ img,iframe{max-width:100%}
 .btn__arrow{display:inline-block;transition:transform .35s var(--ease)}
 .btn:hover .btn__arrow{transform:translateX(4px)}
 .btn--down:hover .btn__arrow{transform:translateY(4px)}
-.btn--solid{background:var(--white);color:#000}
+.btn--solid{background:var(--white);color:#080b18}
 .btn--solid:hover{background:var(--gold);border-color:var(--gold)}
 .btn--line{background:transparent;color:var(--white);border-color:var(--line-strong)}
 .btn--line:hover{border-color:var(--white)}
@@ -116,7 +116,7 @@ img,iframe{max-width:100%}
   transition:background-color .4s var(--ease),border-color .4s var(--ease);
 }
 .nav.is-scrolled{background:rgba(0,0,0,.94);border-color:var(--line)}
-.nav.is-open{background:#000;border-color:var(--line)}
+.nav.is-open{background:#080b18;border-color:var(--line)}
 .nav__in{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h);gap:1.5rem}
 .nav__brand{
   font-family:var(--font-display);font-weight:800;font-stretch:80%;font-size:1.15rem;
@@ -145,7 +145,7 @@ img,iframe{max-width:100%}
   border:1px solid var(--gold);color:var(--white);
   transition:background-color .35s var(--ease),color .35s var(--ease);
 }
-.nav__cta:hover{background:var(--gold);color:#000}
+.nav__cta:hover{background:var(--gold);color:#080b18}
 .nav__toggle{
   display:none;align-items:center;min-height:2.75rem;padding:0 .9rem;background:transparent;color:var(--white);
   border:1px solid var(--line-strong);cursor:pointer;
@@ -199,22 +199,22 @@ section[id]{scroll-margin-top:var(--nav-h)}
   position:absolute;inset:0;z-index:-4;
   background:var(--hero-photo,none) center/cover no-repeat;filter:grayscale(1) contrast(1.05);opacity:.4;
 }
-.hero__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),#000 92%)}
+.hero__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),#080b18 92%)}
 
 /* a bar ruler, the way a session is laid out: quiet, structural, not decorative clip-art */
 .ruler{
   position:absolute;inset:0;z-index:-3;pointer-events:none;
   background-image:
-    repeating-linear-gradient(90deg,rgba(245,243,238,.11) 0 1px,transparent 1px var(--bar)),
-    repeating-linear-gradient(90deg,rgba(245,243,238,.045) 0 1px,transparent 1px calc(var(--bar) / 4));
-  -webkit-mask-image:linear-gradient(105deg,transparent 6%,#000 60%);
-  mask-image:linear-gradient(105deg,transparent 6%,#000 60%);
+    repeating-linear-gradient(90deg,rgba(242,244,252,.11) 0 1px,transparent 1px var(--bar)),
+    repeating-linear-gradient(90deg,rgba(242,244,252,.045) 0 1px,transparent 1px calc(var(--bar) / 4));
+  -webkit-mask-image:linear-gradient(105deg,transparent 6%,#080b18 60%);
+  mask-image:linear-gradient(105deg,transparent 6%,#080b18 60%);
 }
 .ruler__nums{position:absolute;top:calc(var(--nav-h) + .9rem);left:0;right:0;display:flex}
 .ruler__nums li{
   flex:0 0 var(--bar);padding-left:.6rem;
   font-family:var(--font-display);font-weight:500;font-stretch:100%;font-size:.68rem;line-height:1;letter-spacing:.1em;
-  color:rgba(245,243,238,.42);
+  color:rgba(242,244,252,.42);
 }
 .playhead{
   position:absolute;z-index:-2;top:calc(var(--nav-h) + 2.1rem);bottom:0;left:0;width:1px;pointer-events:none;
@@ -257,7 +257,7 @@ section[id]{scroll-margin-top:var(--nav-h)}
 }
 .player__frame{
   border:1px solid var(--line);border-top-color:var(--gold);
-  background:#0a0a0a;padding:clamp(.25rem,1.6vw,1.5rem);
+  background:#080b18;padding:clamp(.25rem,1.6vw,1.5rem);
 }
 .player__iframe{
   display:block;width:100%;height:clamp(640px,88vh,860px);height:clamp(640px,88svh,860px);
@@ -297,16 +297,16 @@ section[id]{scroll-margin-top:var(--nav-h)}
 /* ==========================================================================
    5 — MADE FOR RECORDS  (the one light section)
    ========================================================================== */
-.records{background:var(--paper);color:#000}
+.records{background:var(--paper);color:#080b18}
 .records__title{font-size:clamp(1.5rem,1.1rem + 1.8vw,2.75rem);letter-spacing:-.005em}
 .records__list{margin-top:clamp(1.5rem,4vw,3rem)}
 .records__list li{line-height:.86}
 .records__list li:nth-child(1){font-size:clamp(2.4rem,12vw,5.5rem);color:rgba(0,0,0,.45)}
 .records__list li:nth-child(2){font-size:clamp(3rem,15vw,7rem);color:rgba(0,0,0,.6)}
 .records__list li:nth-child(3){font-size:clamp(3.4rem,19vw,9rem);color:rgba(0,0,0,.8)}
-.records__list li:nth-child(4){font-size:clamp(3.6rem,21vw,11rem);color:#000}
+.records__list li:nth-child(4){font-size:clamp(3.6rem,21vw,11rem);color:#080b18}
 .records__copy{margin-top:clamp(3rem,7vw,6rem);display:grid;gap:1.1rem;max-width:32rem;font-size:clamp(1.25rem,1.05rem + .9vw,1.7rem);line-height:1.5}
-.records__copy p:first-child{color:#4d4b46}
+.records__copy p:first-child{color:#4a5072}
 @media (min-width:900px){
   .records__list li:nth-child(1){font-size:clamp(3rem,9vw,8.5rem)}
   .records__list li:nth-child(2){font-size:clamp(4rem,12.5vw,12rem)}
@@ -438,7 +438,7 @@ section[id]{scroll-margin-top:var(--nav-h)}
   .js [data-reveal].in .fade{opacity:1}
 
   /* chain: each step lights in order, arrows draw between */
-  .js .chain:not(.in) .chain__word{color:#5c5a55}
+  .js .chain:not(.in) .chain__word{color:#4a5072}
   .js .chain .chain__word{transition:color .7s var(--ease) calc(var(--i) * .65s)}
   .js .chain:not(.in) .chain__arrow::before{transform:scaleX(0)}
   .js .chain:not(.in) .chain__arrow::after{opacity:0}
@@ -452,9 +452,9 @@ section[id]{scroll-margin-top:var(--nav-h)}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
 }
-.proof__quote{margin:clamp(2.5rem,6vw,4.5rem) 0 0;padding:6px 0 6px 24px;border-left:2px solid var(--gold,#b39a5c);max-width:40rem}
-.proof__quote p{font-size:clamp(1.15rem,1rem + .7vw,1.45rem);line-height:1.5;color:var(--bone,#ece8df)}
-.proof__quote cite{display:block;margin-top:1rem;font-style:normal;font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold,#b39a5c)}
+.proof__quote{margin:clamp(2.5rem,6vw,4.5rem) 0 0;padding:6px 0 6px 24px;border-left:2px solid var(--gold,#7d94ff);max-width:40rem}
+.proof__quote p{font-size:clamp(1.15rem,1rem + .7vw,1.45rem);line-height:1.5;color:var(--bone,#f2f4fc)}
+.proof__quote cite{display:block;margin-top:1rem;font-style:normal;font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold,#7d94ff)}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XMVM0S0ZKM"></script>
