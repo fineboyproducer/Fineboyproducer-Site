@@ -81,6 +81,11 @@
         /* No player controls: tap the video to play or pause. */
         if (frame.parentNode.className.indexOf('vert') > -1) {
           var tap = document.createElement('div'); tap.style.cssText = 'position:absolute;inset:0;cursor:pointer;z-index:2';
+          tap.innerHTML = '<span style="position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:rgba(7,13,31,.72);border:2px solid #fff;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" style="margin-left:4px"><path d="M7 4.5v15l13-7.5z"/></svg></span>';
+          var btn = tap.firstChild;
+          player.on('play', function () { btn.style.display = 'none'; });
+          player.on('pause', function () { btn.style.display = 'flex'; });
+          player.on('ended', function () { btn.style.display = 'flex'; });
           frame.parentNode.appendChild(tap);
           tap.addEventListener('click', function () { player.getPaused().then(function (p) { return p ? player.play() : player.pause(); }).catch(function () {}); });
         }
