@@ -50,10 +50,9 @@
 <script>fpFree.afterLunch();</script>
 <script>
 /* 15-minute offer clock. It starts the first time this visitor opens the page and is saved, so a refresh does not restart it.
-   When it ends the page shows the full price of 450,000 naira.
-   TODO (COMPULSORY, tell the owner): the full-price button still uses the same 27,750 payment link. Make a Paystack link for 450,000 and put it in LINK_AFTER. */
+   When it reaches zero it starts again from 15:00 and the price stays 27,750 naira. */
 (function () {
-  var MINUTES = 15, LINK_AFTER = '/checkout/', KEY = 'fp_bundle_t0';
+  var MINUTES = 15, KEY = 'fp_bundle_t0';
   var tc = document.getElementById('topclock'), tck = document.getElementById('topclk'), clk = document.getElementById('clk'), clock = document.getElementById('clock'), was = document.getElementById('was'), now = document.getElementById('now'), buy = document.getElementById('buy');
   if (!clk) return;
   var t0 = Date.now();
@@ -66,15 +65,9 @@
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function tick() {
     var left = end - Date.now();
-    if (left <= 0) {
-      clearInterval(timer);
-      clock.innerHTML = 'The offer has ended. The price is now <b>₦450,000</b>.';
-      clock.className += ' over';
-      if (tc) { tc.className += ' over'; tc.textContent = 'Offer ended. Price is now ₦450,000'; }
-      was.hidden = true;
-      now.textContent = '₦450,000';
-      buy.setAttribute('href', LINK_AFTER);
-      return;
+    if (left <= 0) {   /* time is up: the clock starts again and the price stays the same */
+      var t = Date.now(); end = t + MINUTES * 60000; left = end - t;
+      try { localStorage.setItem(KEY, String(t)); } catch (e) {}
     }
     var m = Math.floor(left / 60000), sec = Math.floor(left % 60000 / 1000);
     clk.textContent = pad(m) + ':' + pad(sec);
