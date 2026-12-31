@@ -351,28 +351,16 @@ footer a{text-decoration:none;border-bottom:1px solid var(--gold-deep)}
   if(localStorage.getItem('fp_owner')==='1') document.documentElement.classList.add('fp-owner');
 }catch(e){}})();
 
-/* Offer timer. Config lives here so the page can close before it paints. */
-var OFFER_END   = "";   // Optional fixed close time, e.g. "2026-11-18T18:00:00+01:00". Empty = OFFER_HOURS per visitor from first visit.
-var OFFER_HOURS = 0.75;   // 45 minutes
-var RESTART_AFTER_HOURS = 24; // a visitor who comes back this long after their window closed gets one more window (never a third)
+/* Offer timer. It counts down from OFFER_HOURS per visitor (from their first visit) and, when it hits zero, starts again. The page never closes. */
+var OFFER_HOURS = 0.75;   // 45 minutes per round
 (function(){
-  var owner=document.documentElement.classList.contains('fp-owner'), E;
-  if(owner){ E=Date.now()+OFFER_HOURS*3600000; }          // owner device: timer restarts on every visit, never closes
-  else if(OFFER_END && !isNaN(new Date(OFFER_END).getTime())){ E=new Date(OFFER_END).getTime(); }
-  else{
-    try{
-      var s=localStorage.getItem('agb_offer_start');
-      if(!s){ s=String(Date.now()); localStorage.setItem('agb_offer_start',s); }
-      E=parseInt(s,10)+OFFER_HOURS*3600000;
-      if(Date.now()>=E){                                    // first window is over: one second chance after a day
-        var r=localStorage.getItem('agb_offer_restart');
-        if(!r && Date.now()>=E+RESTART_AFTER_HOURS*3600000){ r=String(Date.now()); localStorage.setItem('agb_offer_restart',r); }
-        if(r) E=parseInt(r,10)+OFFER_HOURS*3600000;
-      }
-    }catch(e){ E=Date.now()+OFFER_HOURS*3600000; }
-  }
-  window.__offerEnd=E;
-  if(Date.now()>=E) document.documentElement.classList.add('is-closed');
+  var W=OFFER_HOURS*3600000, start=Date.now();
+  try{
+    var s=parseInt(localStorage.getItem('agb_offer_start'),10);
+    if(!s){ s=Date.now(); localStorage.setItem('agb_offer_start',String(s)); }
+    start=s;
+  }catch(e){}
+  window.__offerRemaining=function(){ return W-((Date.now()-start)%W); };
 })();
 </script>
 <!-- Analytics: Google tag + Meta Pixel (same IDs as the rest of the site). Not loaded on the owner device. -->
@@ -989,10 +977,10 @@ var VIMEO_ID  = "1248104380";   // Vimeo video id for the SLO video. Empty = pla
 
 /* ---------- countdown ---------- */
 (function(){
-  var E=window.__offerEnd, root=document.documentElement;
+  var root=document.documentElement;
   function p(n){return n<10?'0'+n:''+n}
   function tick(){
-    var d=Math.max(0,E-Date.now()), h=Math.floor(d/3600000), m=Math.floor(d%3600000/60000), s=Math.floor(d%60000/1000);
+    var d=window.__offerRemaining(), h=Math.floor(d/3600000), m=Math.floor(d%3600000/60000), s=Math.floor(d%60000/1000);
     var str=p(h)+':'+p(m)+':'+p(s);
     [].forEach.call(document.querySelectorAll('[data-countdown]'),function(el){el.textContent=str});
     var H=document.querySelector('[data-h]'),M=document.querySelector('[data-m]'),S=document.querySelector('[data-s]');

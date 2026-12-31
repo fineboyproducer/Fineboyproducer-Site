@@ -65,8 +65,9 @@ html.is-closed #co{display:none}html.is-closed #closed{display:block}
     if(m){ if(m[1]==='fineboy-preview') localStorage.setItem('fp_owner','1'); else if(m[1]==='off') localStorage.removeItem('fp_owner'); }
     if(localStorage.getItem('fp_owner')==='1') document.documentElement.classList.add('fp-owner');
     /* same 3-hour window as /bundle: once this visitor's offer has run out, checkout closes too (not for the owner) */
+    var TIMER_ENABLED=false; /* checkout never closes: the /bundle timer restarts when it reaches zero */
     var s=+localStorage.getItem('agb_offer_start');
-    if(s && Date.now()>s+3*3600*1000 && !document.documentElement.classList.contains('fp-owner')) document.documentElement.classList.add('is-closed');
+    if(TIMER_ENABLED && s && Date.now()>s+3*3600*1000 && !document.documentElement.classList.contains('fp-owner')) document.documentElement.classList.add('is-closed');
   }catch(e){}
 })();
 </script>
