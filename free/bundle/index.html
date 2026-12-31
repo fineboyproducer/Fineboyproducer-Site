@@ -49,30 +49,31 @@
 </main>
 <script>fpFree.afterLunch();</script>
 <script>
-/* 15-minute offer clock. It starts the first time this visitor opens the page and is saved, so a refresh does not restart it.
+/* 15-minute offer clock. It counts down only while this visitor has the page open, and carries on from where they left off when they come back.
    When it reaches zero it starts again from 15:00 and the price stays 27,750 naira. */
 (function () {
-  var MINUTES = 15, KEY = 'fp_bundle_t0';
+  var MINUTES = 15, KEY = 'fp_bundle_left';
   var tc = document.getElementById('topclock'), tck = document.getElementById('topclk'), clk = document.getElementById('clk'), clock = document.getElementById('clock'), was = document.getElementById('was'), now = document.getElementById('now'), buy = document.getElementById('buy');
   if (!clk) return;
-  var t0 = Date.now();
+  var FULL = MINUTES * 60000, left = FULL, last = Date.now(), timer;
   try {
     if (/[?&]timer=reset\b/.test(location.search)) localStorage.removeItem(KEY);   /* owner preview: start the clock again */
     var saved = +localStorage.getItem(KEY);
-    if (saved > 0 && saved <= Date.now()) t0 = saved; else localStorage.setItem(KEY, String(t0));
+    if (saved > 0 && saved <= FULL) left = saved;                                    /* carry on from where this visitor left off */
   } catch (e) {}
-  var end = t0 + MINUTES * 60000, timer;
+  function save() { try { localStorage.setItem(KEY, String(Math.max(1000, Math.round(left)))); } catch (e) {} }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function tick() {
-    var left = end - Date.now();
-    if (left <= 0) {   /* time is up: the clock starts again and the price stays the same */
-      var t = Date.now(); end = t + MINUTES * 60000; left = end - t;
-      try { localStorage.setItem(KEY, String(t)); } catch (e) {}
-    }
+    var t = Date.now(); left -= (t - last); last = t;
+    if (left <= 0) left = FULL;                                                      /* time is up: the clock starts again, price unchanged */
     var m = Math.floor(left / 60000), sec = Math.floor(left % 60000 / 1000);
     clk.textContent = pad(m) + ':' + pad(sec);
     if (tck) tck.textContent = pad(m) + ':' + pad(sec);
+    save();
   }
+  /* The clock only runs while the page is open: leaving pauses it, coming back resumes it. */
+  document.addEventListener('visibilitychange', function () { last = Date.now(); if (document.hidden) save(); });
+  window.addEventListener('pagehide', save);
   tick(); timer = setInterval(tick, 1000);
 })();
 </script>
