@@ -297,6 +297,13 @@ footer a{text-decoration:none;border-bottom:1px solid var(--gold-deep)}
 .bar .p{line-height:1.1}
 .bar .p b{font-family:var(--display);font-stretch:75%;font-weight:800;font-size:1.4rem;color:var(--gold);display:block}
 .bar .p span{font-size:.7rem;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+.bar{flex-wrap:wrap;row-gap:8px}
+.bar .g{flex:0 0 100%;order:-1;text-align:center;font-size:.64rem;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;line-height:1}
+/* desktop: always-visible guarantee badge (the mobile bar carries it on phones) */
+.gtee-fixed{display:none;position:fixed;left:18px;bottom:18px;z-index:44;padding:11px 16px;background:rgba(0,0,0,.94);border:1px solid var(--gold-deep);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);line-height:1.3}
+.gtee-fixed b{display:block;color:#fff;font-weight:700}
+@media(min-width:900px){.gtee-fixed{display:block}}
+html.is-closed .gtee-fixed{display:none !important}
 .bar .btn{padding:14px 20px;min-height:48px;font-size:.85rem}
 .bar:not(.priced) .p{display:none}
 .bar:not(.priced) .btn-buy,.bar.priced .btn-jump{display:none}
@@ -435,7 +442,7 @@ var OFFER_HOURS = 0.75;   // 45 minutes per round
       <a class="btn" href="#offer" data-jump>Get the Bundle
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <small>Secure checkout. 90-day guarantee.</small>
+      <small>Secure checkout. 1-year guarantee.</small>
     </div>
   </div>
 </section>
@@ -786,8 +793,8 @@ var OFFER_HOURS = 0.75;   // 45 minutes per round
 
     <div class="guarantee rv">
       <p class="kicker">My fail-proof money-back guarantee</p>
-      <h3>90 days. <span>No long talk.</span></h3>
-      <p>If you apply this system and you don't start seeing results in the next 90 days, email me at <a href="mailto:fineboyproducer@gmail.com">fineboyproducer@gmail.com</a> and I'll refund your money. And I'll even write you an open apology.</p>
+      <h3>1 year. <span>No long talk.</span></h3>
+      <p>If you apply this system and you don't start seeing results within 1 year, email me at <a href="mailto:fineboyproducer@gmail.com">fineboyproducer@gmail.com</a> and I'll refund your money. And I'll even write you an open apology.</p>
       <p>But act now. I'm taking this offer down in the next 3 hours, and then it's gone.</p>
     </div>
 
@@ -835,7 +842,9 @@ var OFFER_HOURS = 0.75;   // 45 minutes per round
   </div>
 </footer>
 
+<div class="gtee-fixed" role="note"><b>1-Year Money-Back Guarantee</b>No long talk</div>
 <div class="bar" id="bar" aria-hidden="true">
+  <div class="g">1-Year Money-Back Guarantee &middot; No long talk</div>
   <div class="p"><b>₦27,750</b><span>Ends in <i class="mono" style="font-style:normal" data-countdown>00:45:00</i></span></div>
   <a class="btn btn-jump" href="#offer" data-jump>Get the Bundle</a>
   <a class="btn btn-buy" data-cta href="/checkout/">Get the Bundle</a>
